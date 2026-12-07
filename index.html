@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>JEE Study Assistant</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#263552;--text:#edf2ff;--muted:#9aa9c4;--blue:#76a9ff;--green:#55d6a0;--amber:#ffca72;--red:#ff8290}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#182b4a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6ea8ff,#8c7bff);display:grid;place-items:center;font-size:23px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.brand h1{font-size:22px;margin:0}.date{color:var(--muted);font-size:12px;text-align:right}
+.nav{display:flex;gap:8px;overflow:auto;margin:0 0 18px;padding-bottom:4px}.nav button{white-space:nowrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer}.tab.active{background:#20385f;color:white;border-color:#426ca8}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(180deg,rgba(24,35,59,.98),rgba(18,26,46,.98));border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#0e172a;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:24px;margin-top:3px}.muted{color:var(--muted)}.small{font-size:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px}.section-title h2{font-size:16px;margin:0}.pill{font-size:11px;color:var(--blue);background:#1c3152;padding:4px 8px;border-radius:99px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select,textarea{width:100%;background:#0b1426;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #477ac1;border-color:transparent}
+button{font:inherit}.btn{border:0;background:linear-gradient(135deg,#609cff,#8179ff);color:white;font-weight:700;padding:10px 14px;border-radius:10px;cursor:pointer}.btn.secondary{background:#223451;border:1px solid #344a6d}.btn.danger{background:#4a2534;border:1px solid #74394c}.btn:active{transform:scale(.98)}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.subject{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.subject:last-child{border:0}.subject strong{display:block}.checkrow{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.checkrow input{width:18px;height:18px;accent-color:#69a6ff}.checkrow.done span{text-decoration:line-through;color:var(--muted)}
+.bar{height:9px;background:#0a1222;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5d9cff,#55d6a0);border-radius:99px}.empty{color:var(--muted);padding:15px 0;text-align:center}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.itemtop{display:flex;justify-content:space-between;gap:10px}.badge{font-size:11px;border-radius:99px;padding:3px 8px;background:#203b32;color:var(--green)}.badge.pending{background:#49391f;color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}.notice{border:1px solid #68552c;background:#2a2418;color:#f4d79c;padding:11px 13px;border-radius:12px;font-size:12px;margin-top:14px}
+.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+@media(max-width:720px){.span-8,.span-6,.span-4{grid-column:span 12}.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:16px 12px 35px}.brand h1{font-size:19px}.date{max-width:110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">✦</div><div><div class="eyebrow">Your preparation cockpit</div><h1>JEE Study Assistant</h1></div></div>
+ <div class="date" id="todayLabel"></div>
+</header>
+<nav class="nav">
+ <button class="tab active" data-tab="dashboard">Overview</button>
+ <button class="tab" data-tab="daily">Daily tracker</button>
+ <button class="tab" data-tab="revision">Revision</button>
+ <button class="tab" data-tab="mocks">Mock tests</button>
+ <button class="tab" data-tab="weekly">Weekly progress</button>
+</nav>
+
+<section id="dashboard" class="page">
+ <div class="grid">
+  <div class="card span-12">
+   <div class="section-title"><h2>Preparation snapshot</h2><span class="pill" id="weekLabel">This week</span></div>
+   <div class="stats">
+    <div class="stat"><span class="muted small">Study hours · 7 days</span><b id="statHours">0h</b></div>
+    <div class="stat"><span class="muted small">Days logged · 7 days</span><b id="statDays">0</b></div>
+    <div class="stat"><span class="muted small">Latest mock score</span><b id="statMock">—</b></div>
+    <div class="stat"><span class="muted small">Revision pending</span><b id="statPending">0</b></div>
+   </div>
+  </div>
+  <div class="card span-8"><div class="section-title"><h2>Today's subject status</h2><span class="pill" id="todayStatus">No log yet</span></div><div id="todaySummary" class="empty">Add today's chapters in Daily tracker to see your summary.</div></div>
+  <div class="card span-4"><div class="section-title"><h2>Weekly study target</h2><span class="pill">Hours</span></div><label for="targetHours">Set your weekly target</label><input id="targetHours" type="number" min="1" max="100" value="35"><div class="bar"><i id="targetBar" style="width:0%"></i></div><p class="muted small" id="targetText">0 of 35 hours completed</p><button class="btn secondary" id="saveTarget">Save target</button></div>
+  <div class="card span-12"><div class="section-title"><h2>Next actions</h2><span class="pill">Suggested from your entries</span></div><div id="nextActions" class="empty">Your revision and mock-test actions will appear here.</div></div>
+ </div>
+</section>
+
+<section id="daily" class="page hidden">
+ <div class="grid">
+  <div class="card span-8">
+   <div class="section-title"><h2>Daily PCM tracker</h2><span class="pill">One entry per date</span></div>
+   <label for="logDate">Study date</label><input type="date" id="logDate">
+   <div id="subjectInputs"></div>
+   <div class="row"><div><label for="hours">Focused study hours</label><input type="number" id="hours" min="0" max="24" step=".25" placeholder="e.g. 6.5"></div><div><label for="notes">Short note (optional)</label><input id="notes" maxlength="160" placeholder="What went well / needs work?"></div></div>
+   <p><button class="btn" id="saveDaily">Save daily log</button> <button class="btn secondary" id="clearDaily">Clear form</button></p>
+   <p class="muted small">Use “Completed” only when you have finished your planned work. A chapter marked “In progress” can still be added to revision.</p>
+  </div>
+  <div class="card span-4"><div class="section-title"><h2>Recent logs</h2></div><div id="recentLogs" class="empty">No logs yet.</div></div>
+ </div>
+</section>
+
+<section id="revision" class="page hidden">
+ <div class="grid">
+  <div class="card span-6">
+   <div class="section-title"><h2>Add revision task</h2></div>
+   <label for="revSubject">Subject</label><select id="revSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select>
+   <label for="revChapter">Chapter / topic</label><input id="revChapter" placeholder="e.g. Electrochemistry">
+   <label for="revDate">Due date</label><input type="date" id="revDate">
+   <button class="btn" id="addRevision" style="margin-top:12px">Add to checklist</button>
+  </div>
+  <div class="card span-6"><div class="section-title"><h2>Revision checklist</h2><span class="pill" id="revCount">0 tasks</span></div><div id="revisionList" class="empty">No revision tasks yet. Add one or save an incomplete chapter.</div></div>
+ </div>
+</section>
+
+<section id="mocks" class="page hidden">
+ <div class="grid">
+  <div class="card span-4">
+   <div class="section-title"><h2>Record mock test</h2></div>
+   <label for="mockDate">Test date</label><input type="date" id="mockDate">
+   <label for="mockName">Test name</label><input id="mockName" placeholder="e.g. Full syllabus mock 1">
+   <label for="mockScore">Score</label><input type="number" id="mockScore" min="-100" max="300" placeholder="e.g. 145">
+   <label for="mockMax">Maximum marks</label><input type="number" id="mockMax" min="1" max="1000" value="300">
+   <label for="mockNote">Main mistake / takeaway</label><input id="mockNote" maxlength="160" placeholder="e.g. silly errors in Physics">
+   <button class="btn" id="saveMock" style="margin-top:12px">Save mock result</button>
+  </div>
+  <div class="card span-8"><div class="section-title"><h2>Mock history</h2><span class="pill">Your recorded tests</span></div><div id="mockHistory" class="empty">No mock tests recorded yet.</div></div>
+ </div>
+</section>
+
+<section id="weekly" class="page hidden">
+ <div class="grid">
+  <div class="card span-12"><div class="section-title"><h2>Last 7 days</h2><span class="pill">Based on saved logs</span></div><div id="weeklyBars"></div></div>
+  <div class="card span-6"><div class="section-title"><h2>Subject completion</h2></div><div id="subjectProgress" class="empty">Save daily logs to see progress.</div></div>
+  <div class="card span-6"><div class="section-title"><h2>Recent mock performance</h2></div><div id="mockProgress" class="empty">Record a mock test to see your scores.</div></div>
+ </div>
+</section>
+<div class="notice">Privacy: this starter version saves data only in this browser on this device using local storage. It does not create accounts or sync between devices. Clearing browser data may erase your records. Export a backup regularly.</div>
+<div class="footer">JEE Study Assistant · A student-built tracker · Not an official JEE or NTA product</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date().toISOString().slice(0,10);
+const KEY = "jeeAssistant_v1";
+let data = JSON.parse(localStorage.getItem(KEY) || '{"logs":{},"revisions":[],"mocks":[],"target":35}');
+const subjects = ["Physics","Chemistry","Mathematics"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save = () => localStorage.setItem(KEY,JSON.stringify(data));
+const dateObj = s => new Date(s+"T12:00:00");
+const pretty = s => dateObj(s).toLocaleDateString(undefined,{day:"numeric",month:"short"});
+const last7 = () => Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-(6-i));return d.toISOString().slice(0,10)});
+function switchTab(tab){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.id!==tab));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+$("todayLabel").textContent = dateObj(today).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+$("logDate").value=today;$("mockDate").value=today;$("revDate").value=today;
+function buildSubjectInputs(){ $("subjectInputs").innerHTML=subjects.map((s,i)=>`<div class="subject"><div><strong>${s}</strong><span class="muted small">Chapter / topic</span></div><div><input id="chapter${i}" placeholder="Enter chapter" aria-label="${s} chapter"><select id="status${i}" aria-label="${s} status"><option value="completed">Completed</option><option value="progress">In progress</option><option value="incomplete">Incomplete</option><option value="not-started">Not started</option></select></div></div>`).join("");}
+buildSubjectInputs();
+function loadDaily(){let d=$("logDate").value,log=data.logs[d];subjects.forEach((s,i)=>{$("chapter"+i).value=log?.subjects?.[s]?.chapter||"";$("status"+i).value=log?.subjects?.[s]?.status||"completed"});$("hours").value=log?.hours??"";$("notes").value=log?.notes||"";}
+$("logDate").addEventListener("change",loadDaily);
+$("saveDaily").addEventListener("click",()=>{let d=$("logDate").value;if(!d){alert("Choose a date.");return}let entries={};subjects.forEach((s,i)=>entries[s]={chapter:$("chapter"+i).value.trim(),status:$("status"+i).value});let h=Number($("hours").value||0);if(h<0||h>24){alert("Enter study hours between 0 and 24.");return}data.logs[d]={subjects:entries,hours:h,notes:$("notes").value.trim()};subjects.forEach(s=>{let x=entries[s];if(x.chapter&&["progress","incomplete","not-started"].includes(x.status)){if(!data.revisions.some(r=>r.subject===s&&r.chapter.toLowerCase()===x.chapter.toLowerCase()&&!r.done)){data.revisions.push({id:crypto.randomUUID(),subject:s,chapter:x.chapter,due:d,done:false,source:"daily"})}}});save();render();alert("Daily log saved!");});
+$("clearDaily").addEventListener("click",()=>{subjects.forEach((s,i)=>{$("chapter"+i).value="";$("status"+i).value="completed"});$("hours").value="";$("notes").value="";});
+function renderRecent(){let entries=Object.entries(data.logs).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);$("recentLogs").innerHTML=entries.length?entries.map(([d,l])=>`<div class="item"><div class="itemtop"><b>${pretty(d)}</b><span class="badge">${l.hours}h</span></div><div class="muted small">${subjects.map(s=>{let x=l.subjects[s];return x?.chapter?`${s}: ${esc(x.chapter)} (${x.status})`:null}).filter(Boolean).join(" · ")||"No chapters entered"}</div></div>`).join(""):'<div class="empty">No logs yet.</div>';}
+function addRevision(subject,chapter,due,source="manual"){if(!chapter.trim())return;data.revisions.push({id:crypto.randomUUID(),subject,chapter:chapter.trim(),due,done:false,source});save();render();}
+$("addRevision").addEventListener("click",()=>{let c=$("revChapter").value.trim();if(!c){alert("Enter a chapter.");return}addRevision($("revSubject").value,c,$("revDate").value||today);$("revChapter").value="";});
+function renderRevision(){let list=[...data.revisions].sort((a,b)=>a.done-b.done||(a.due||"").localeCompare(b.due||""));$("revCount").textContent=`${data.revisions.filter(x=>!x.done).length} pending`;$("revisionList").innerHTML=list.length?list.map(r=>`<div class="checkrow ${r.done?"done":""}"><input type="checkbox" data-rev="${r.id}" ${r.done?"checked":""}><span style="flex:1"><b>${esc(r.chapter)}</b><div class="muted small">${esc(r.subject)} · Due ${r.due?pretty(r.due):"not set"}</div></span><button class="btn danger" data-delrev="${r.id}" aria-label="Delete task">×</button></div>`).join(""):'<div class="empty">No revision tasks yet.</div>';$("revisionList").querySelectorAll("[data-rev]").forEach(c=>c.addEventListener("change",()=>{let r=data.revisions.find(x=>x.id===c.dataset.rev);if(r)r.done=c.checked;save();render()}));$("revisionList").querySelectorAll("[data-delrev]").forEach(b=>b.addEventListener("click",()=>{data.revisions=data.revisions.filter(x=>x.id!==b.dataset.delrev);save();render()}));}
+$("saveMock").addEventListener("click",()=>{let name=$("mockName").value.trim(),score=Number($("mockScore").value),max=Number($("mockMax").value);if(!name||$("mockScore").value===""||max<=0||score>max){alert("Enter a test name and valid score/maximum marks.");return}data.mocks.push({id:crypto.randomUUID(),date:$("mockDate").value||today,name,score,max,note:$("mockNote").value.trim()});data.mocks.sort((a,b)=>a.date.localeCompare(b.date));save();$("mockName").value="";$("mockScore").value="";$("mockNote").value="";render();alert("Mock result saved!");});
+function renderMocks(){let m=[...data.mocks].sort((a,b)=>b.date.localeCompare(a.date));$("mockHistory").innerHTML=m.length?`<table><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>${m.map(x=>`<tr><td>${pretty(x.date)}</td><td>${esc(x.name)}<div class="muted small">${esc(x.note)}</div></td><td>${x.score}/${x.max}</td><td>${(x.score/x.max*100).toFixed(1)}%</td><td><button class="btn danger" data-delmock="${x.id}">×</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No mock tests recorded yet.</div>';$("mockHistory").querySelectorAll("[data-delmock]").forEach(b=>b.addEventListener("click",()=>{data.mocks=data.mocks.filter(x=>x.id!==b.dataset.delmock);save();render()}));}
+function renderWeekly(){let days=last7(),hours=days.map(d=>Number(data.logs[d]?.hours||0)),sum=hours.reduce((a,b)=>a+b,0),target=Number(data.target||35);$("statHours").textContent=sum+"h";$("statDays").textContent=days.filter(d=>data.logs[d]).length;$("statMock").textContent=data.mocks.length?`${data.mocks[data.mocks.length-1].score}/${data.mocks[data.mocks.length-1].max}`:"—";$("statPending").textContent=data.revisions.filter(r=>!r.done).length;$("targetHours").value=target;$("targetBar").style.width=Math.min(100,sum/target*100)+"%";$("targetText").textContent=`${sum} of ${target} hours completed`;
+$("weeklyBars").innerHTML=days.map((d,i)=>`<div class="item"><div class="itemtop"><span>${dateObj(d).toLocaleDateString(undefined,{weekday:"short",day:"numeric"})}</span><b>${hours[i]}h</b></div><div class="bar"><i style="width:${Math.min(100,hours[i]/12*100)}%"></i></div></div>`).join("");
+let totals={};subjects.forEach(s=>totals[s]={done:0,total:0});Object.entries(data.logs).filter(([d])=>days.includes(d)).forEach(([d,l])=>subjects.forEach(s=>{let x=l.subjects[s];if(x?.chapter){totals[s].total++;if(x.status==="completed")totals[s].done++}}));$("subjectProgress").innerHTML=subjects.map(s=>{let t=totals[s],p=t.total?Math.round(t.done/t.total*100):0;return `<div class="item"><div class="itemtop"><b>${s}</b><span>${t.done}/${t.total} completed entries</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`}).join("");
+let recent=[...data.mocks].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);$("mockProgress").innerHTML=recent.length?recent.map(m=>`<div class="item"><div class="itemtop"><b>${esc(m.name)}</b><b>${m.score}/${m.max}</b></div><div class="muted small">${pretty(m.date)} · ${(m.score/m.max*100).toFixed(1)}%</div></div>`).join(""):'<div class="empty">Record a mock test to see your scores.</div>';
+}
+$("saveTarget").addEventListener("click",()=>{let n=Number($("targetHours").value);if(n<1||n>100){alert("Choose a target between 1 and 100 hours.");return}data.target=n;save();render();});
+function renderDashboard(){let l=data.logs[today];if(l){$("todayStatus").textContent="Saved";$("todaySummary").innerHTML=subjects.map(s=>{let x=l.subjects[s];return `<div class="item"><div class="itemtop"><b>${s}</b><span class="badge ${x?.status==="completed"?"":"pending"}">${esc(x?.status||"not entered")}</span></div><div class="muted small">${esc(x?.chapter||"No chapter entered")}</div></div>`}).join("")+`<p class="muted small">Focused study: ${l.hours} hours</p>`}else{$("todayStatus").textContent="No log yet";$("todaySummary").innerHTML='<div class="empty">Add today’s chapters in Daily tracker to see your summary.</div>'}
+let pending=data.revisions.filter(r=>!r.done).sort((a,b)=>(a.due||"").localeCompare(b.due||"")).slice(0,5);let incomplete=[];Object.entries(data.logs).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,7).forEach(([d,l])=>subjects.forEach(s=>{let x=l.subjects[s];if(x?.chapter&&x.status!=="completed")incomplete.push(`${s}: ${x.chapter}`)}));let actions=[...new Set([...pending.map(r=>`Revise ${r.subject}: ${r.chapter}`),...incomplete.map(x=>`Review ${x}`)])].slice(0,6);$("nextActions").innerHTML=actions.length?actions.map(a=>`<div class="checkrow"><span>→ ${esc(a)}</span></div>`).join(""):'<div class="empty">No pending actions detected. Add study logs or revision tasks to get suggestions.</div>';}
+function render(){renderRecent();renderRevision();renderMocks();renderWeekly();renderDashboard();}
+$("logDate").value=today;loadDaily();render();
+</script>
+</body>
+</html>
